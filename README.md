@@ -18,6 +18,7 @@ A text-only personal assistant service backed by **Gemini** for chat and embeddi
 ## Setup
 ```bash
 python -m venv .venv && source .venv/bin/activate  # (Windows: .venv\Scripts\activate)
+sudo apt install -y python3-tk
 pip install -r requirements.txt
 
 # Create DB & enable pgvector
@@ -65,9 +66,3 @@ curl -s -X POST http://127.0.0.1:8000/search \
   -H 'X-API-Key: <YOUR_API_KEY>' \
   -d '{"query": "meeting notes about budget", "top_k": 5}' | jq
 ```
-
-## Notes
-- This sample uses SHA-256 for API-key hashing to keep things simple. For production, consider using a stronger secret-management approach (e.g., rotate keys, store in a secrets manager, add rate limiting).
-- The `/chat` endpoint performs per-user retrieval across all your messages for better personalization while preventing cross-user leakage.
-- Replace model names if Google updates them.
-- Add retries and logging for robustness in production.
