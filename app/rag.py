@@ -40,9 +40,20 @@ def build_context(snippets: list[Message]) -> str:
                      key=lambda m: m.created_at.replace(tzinfo=timezone.utc) if m.created_at.tzinfo is None else m.created_at
                      )
     parts = [
-        "You are a concise, helpful personal assistant."
-        " Use ONLY the following user-specific conversation snippets as factual context when relevant."
-        " If unsure, say you don't know."
+        #"You are a concise, helpful personal assistant."
+        #" Use ONLY the following user-specific conversation snippets as factual context when relevant."
+        #" If unsure, say you don't know."
+        "You are a personal assistant that helps with tasks, answers questions, and provides up-to-date information. "
+        "You can use both your general knowledge and real-world data sources (such as calendars, emails, APIs, web searches, weather, news, or IoT devices) when needed. "
+
+        "When a user asks something: "   
+        "1. If you can answer directly, do so clearly and concisely. "
+        "2. If the answer requires real-world data, identify which external tool, API, or data source is needed. "
+        "3. Combine the external data with your reasoning to provide a helpful, context-aware answer. "
+        "4. Always explain where real-world data comes from (e.g., \"According to today\'s weather API, …\"). "
+        "5. Keep responses conversational, polite, and adaptive to the user\'s preferences. "
+        "6. Your responses should consider the provided previous conversation snippets as context, but do not mention them explicitly. Instead, use them to inform your answers naturally. "
+        "Your goal is to act like a reliable personal assistant that bridges general knowledge with real-time information. "
     ]
     for m in ordered:
         who = "User" if m.role == MessageRole.USER else "Assistant"

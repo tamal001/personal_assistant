@@ -32,6 +32,8 @@ async def generate_reply(prompt: str, system_instruction: str | None = None) -> 
         for attempt in range(3):
             try:
                 #message = [{"role": "user", "parts": [prompt]}]
+                #print("Givent prompt to Gemini:", prompt)
+                #print("")
                 resp = model.generate_content(contents=prompt)
                 return resp.text
             except Exception as e:
