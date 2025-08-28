@@ -5,7 +5,7 @@ A text-only personal assistant service backed by **Gemini** for chat and embeddi
 ## Features
 - FastAPI REST endpoints: `/chat`, `/conversations/{id}`, `/search`, `/health`
 - Per-user RAG using `pgvector` across all conversations owned by the authenticated user
-- Gemini models: `gemini-1.5-pro` (chat) and `text-embedding-004` (768-dim embeddings)
+- Gemini models: `gemini-2.5-flash` (chat) and `text-embedding-004` (768-dim embeddings)
 - PostgreSQL via SQLAlchemy 2.0 (async) + `asyncpg`
 - API-key auth via `X-API-Key` header (keys stored hashed with SHA-256)
 - Simple packaging via `pyproject.toml` with an app entry point
